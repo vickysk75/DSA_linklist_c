@@ -15,6 +15,7 @@ void last_delete();
 void random_delete();
 void display();
 void search();
+void sorting():
 
 int main()
 {
@@ -54,6 +55,9 @@ int main()
             display();
             break;
         case 9:
+            sorting();
+            break;
+        case 10:
             exit(0);
             break;
         default:
@@ -79,6 +83,29 @@ void beginsert()
         ptr->next = head;
         head = ptr;
         printf("Item inserted");
+    }
+}
+void sorting(){
+    struct node *ptr ,*cpt;
+    int temp;
+    ptr = head;
+    if (ptr == NULL){
+        printf("List is empty");
+        return;
+    }
+    while(ptr != NULL){
+        cpt =ptr->next;
+        while(cpt != NULL){
+            
+            if (ptr->data>cpt->data){
+                temp = cpt->data;
+                cpt->data = ptr->data;
+                ptr->data = temp;
+            }
+            cpt = cpt->next;
+        }
+        ptr = ptr->next;
+        
     }
 }
 void lastinsert()
@@ -258,4 +285,5 @@ void display()
             ptr = ptr->next;
         }
     }
+
 }
